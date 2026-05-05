@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersonaFeed — AI Content Personalization Agent</title>
+  <meta name="description" content="AI-powered content discovery that learns your taste in real-time. Movies, music, books, podcasts — curated just for you." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  ONBOARDING SCREEN                                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="onboarding">
+  <div class="onboard-card">
+    <div class="onboard-logo">🪞</div>
+    <h1>PersonaFeed</h1>
+    <p>Your AI content agent that learns your taste in real-time.<br>The more you interact, the smarter it gets.</p>
+
+    <div class="onboard-section">
+      <label>What's your name?</label>
+      <input id="ob-name" class="name-input" type="text" placeholder="Enter your name..." maxlength="30" />
+    </div>
+
+    <div class="onboard-section">
+      <label>What's your current vibe? (pick a few)</label>
+      <div id="ob-mood-grid" class="mood-grid"></div>
+    </div>
+
+    <div class="onboard-section">
+      <label>What type of content do you love?</label>
+      <div id="ob-type-grid" class="type-grid"></div>
+    </div>
+
+    <button id="ob-start-btn" class="btn-primary">✨ Build My Persona</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  MAIN APP                                               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="logo-icon">🪞</span>
+      <span>PersonaFeed</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-greeting" id="nav-greeting">Loading...</span>
+      <button class="persona-btn" id="persona-open-btn">
+        <span class="persona-dot"></span>
+        View My Persona
+      </button>
+    </div>
+  </nav>
+
+  <!-- LAYOUT -->
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Live Persona Panel -->
+      <div class="persona-panel">
+        <div class="persona-header">
+          <span class="persona-title">🧬 Your Persona</span>
+          <span class="persona-live"><span class="persona-live-dot"></span>LIVE</span>
+        </div>
+        <div class="persona-traits" id="persona-traits">
+          <!-- Rendered by JS -->
+          <div class="trait-row">
+            <span class="trait-label" style="font-size:11px;color:var(--text-muted)">Interact to build...</span>
+          </div>
+        </div>
+        <div class="persona-mood" id="persona-current-mood">
+          <span style="color:var(--text-muted)">Exploring your vibe ✨</span>
+        </div>
+      </div>
+
+      <!-- Mood Selector -->
+      <div class="sidebar-section">
+        <div class="sidebar-label">Set Your Mood</div>
+        <div class="mood-select-grid" id="mood-selector">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Content Type Filter -->
+      <div class="sidebar-section">
+        <div class="sidebar-label">Content Type</div>
+        <div class="type-filters" id="type-filters">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2>Your Personalized Feed</h2>
+          <p>Interact with content to teach your AI agent your taste. It adapts in real-time.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num" id="stat-interactions">0</div>
+            <div class="lbl">Interactions</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" id="stat-liked">0</div>
+            <div class="lbl">Liked</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" id="stat-saved">0</div>
+            <div class="lbl">Saved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- For You Section -->
+      <div class="section-header">
+        <div class="section-title">
+          ✨ For You
+          <span class="section-badge" id="for-you-badge">AI Picks</span>
+        </div>
+      </div>
+      <div class="content-grid" id="for-you-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Explore Section -->
+      <div class="section-header">
+        <div class="section-title">
+          🔭 Explore More
+        </div>
+      </div>
+      <div class="content-grid" id="explore-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✨ Toast message</div>
+
+<!-- PERSONA MODAL -->
+<div class="modal-overlay" id="persona-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">🧬 Your AI Persona</span>
+      <button class="modal-close" id="persona-modal-close">✕</button>
+    </div>
+
+    <div class="persona-dna">
+      <div class="dna-card">
+        <div class="dna-card-label">Personality Traits</div>
+        <div id="modal-traits">
+          <p style="color:var(--text-muted);font-size:13px">Start interacting to reveal your traits</p>
+        </div>
+      </div>
+      <div class="dna-card">
+        <div class="dna-card-label">Your Vibe</div>
+        <div class="mood-ring" id="modal-moods"></div>
+        <div class="dna-card-label" style="margin-top:14px">Top Interests</div>
+        <div id="modal-tags"></div>
+      </div>
+    </div>
+
+    <div class="activity-feed">
+      <div class="sidebar-label" style="margin-bottom:14px">🕐 Recent Activity</div>
+      <div id="modal-activity">
+        <p style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px">No activity yet — start exploring!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
